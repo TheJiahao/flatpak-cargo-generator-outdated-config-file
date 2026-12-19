@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://www.schemastore.org/flatpak-manifest.json
+
+id: example.app.yaml
+
+runtime: org.freedesktop.Platform
+runtime-version: "26.08"
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+
+command: example-app
+
+modules:
+  - name: example-app
+    buildsystem: simple
+
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+
+      env:
+        CARGO_HOME: /run/build/example-app/cargo
+
+    sources:
+      - type: dir
+        path: .
+
+      - cargo-sources.json
+
+    build-commands:
+      - cargo install --frozen --path . --root ${FLATPAK_DEST}
